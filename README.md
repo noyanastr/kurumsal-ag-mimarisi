@@ -1,64 +1,64 @@
-# Enterprise Multi-Floor Network Architecture — v1.0
+# Kurumsal Çok Katlı Şirket Ağı Mimarisi — v1.0
 
-**Version:** `v1.0` (Core Network Infrastructure)  
-**Environment:** Cisco Packet Tracer  
-**Scope:** 4 Floors | 7 Departments | 9 VLANs
+**Sürüm:** `v1.0` (Çekirdek Ağ Altyapısı)  
+**Ortam:** Cisco Packet Tracer  
+**Kapsam:** 4 Kat | 7 Departman | 9 VLAN
 
-This project is a multi-floor enterprise LAN built around a **Hierarchical Star Topology**. Version `1.0` establishes the complete core infrastructure: physical switching layers, 802.1Q VLAN segmentation, Router-on-a-Stick Inter-VLAN routing, centralized DHCP distribution, and a dedicated management plane.
+Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş 4 katlı bir kurumsal yerel alan ağı (LAN) tasarımıdır. `v1.0` sürümü, ağın çekirdek altyapısını eksiksiz olarak ayağa kaldırır: fiziksel anahtarlama katmanları, 802.1Q VLAN segmentasyonu, Router-on-a-Stick yöntemiyle katmanlar arası yönlendirme (Inter-VLAN Routing), merkezi DHCP dağıtımı ve izole yönetim ağı.
 
-![Enterprise Network Topology v1.0](topology-3d-v1.png)
-
----
-
-## What Was Built (v1.0)
-
-* **Hierarchical Switching Infrastructure:** Deployed a Layer 3 core switch (`SW-Core`) aggregating 7 Layer 2 access switches across 4 floors, separating server and IT management traffic from end-user departments.
-* **VLAN Segmentation & Trunk Pruning:** Divided the `10.10.0.0/16` block into 9 isolated `/24` subnets. Configured 802.1Q trunks between `SW-Core` and access switches with strict VLAN pruning (`Department VLAN + VLAN 99` only) to minimize unnecessary broadcast traffic.
-* **Inter-VLAN Routing (Router-on-a-Stick):** Configured 9 dot1Q subinterfaces (`Gi0/0.10` – `Gi0/0.100`) on the gateway router (`Temsili-FortiGate`) to handle routing across all departmental, server, and management networks.
-* **Centralized DHCP Services:** Built 7 isolated DHCP pools on the gateway router for departmental workstations, excluding the first 20 addresses (`10.10.X.1 – .20`) per subnet for gateways and static reservations, and pointing clients to the internal DNS server (`10.10.100.10`).
-* **Dedicated Management Plane (`VLAN 99`):** Assigned static management SVIs (`10.10.99.2` and `10.10.99.11 – .17`) and default gateway configuration across all 8 switches for centralized administration from IT Admin workstations.
-* **Access Port Optimization:** Configured all workstation, admin, and server ports as static access ports with `spanning-tree portfast` enabled for immediate link-up and fast DHCP lease acquisition.
-* **End-to-End Verification:** Verified trunk negotiation (`show interfaces trunk`), DHCP lease allocation across all 7 department subnets, management plane reachability across all switches, and cross-VLAN ICMP connectivity to internal servers.
+![Kurumsal Ağ Topolojisi v1.0](topology-3d-v1.png)
 
 ---
 
-## Hardware Architecture
+## v1.0 Kapsamında Yapılanlar
 
-| Layer | Device Name | Model | Qty | Role |
+* **Hiyerarşik Anahtarlama Altyapısı:** 4 kattaki 7 adet Layer 2 erişim switch'i tek bir Layer 3 omurga switch (`SW-Core`) altında toplandı; sunucu odası ve IT yönetim trafiği son kullanıcı departmanlarından fiziksel ve mantıksal olarak ayrıldı.
+* **VLAN Segmentasyonu ve Trunk Budama (Pruning):** `10.10.0.0/16` adresi 9 ayrı `/24` alt ağına bölündü. `SW-Core` ile kat switch'leri arasındaki 802.1Q Trunk hatlarında yalnızca ilgili departman VLAN'ı ve yönetim ağı (`VLAN 99`) geçecek şekilde filtreleme yapılarak gereksiz broadcast trafiği engellendi.
+* **Katmanlar Arası Yönlendirme (Router-on-a-Stick):** Ağ geçidi router'ı (`Temsili-FortiGate`) üzerinde 9 adet 802.1Q alt arayüzü (`Gi0/0.10` – `Gi0/0.100`) yapılandırılarak tüm departman, sunucu ve yönetim ağları arasında yönlendirme sağlandı.
+* **Merkezi DHCP Dağıtımı:** 7 departman için router üzerinde ayrı DHCP havuzları oluşturuldu. Her alt ağın ilk 20 IP adresi (`10.10.X.1 – .20`) ağ geçidi ve sabit cihaz rezervasyonları için hariç tutuldu; tüm istemcilere otomatik olarak iç DNS sunucusu (`10.10.100.10`) atandı.
+* **İzole Yönetim Ağı (`VLAN 99`):** Merkezi yönetim için tüm 8 switch üzerinde sabit yönetim arayüzleri (SVI: `10.10.99.2` ve `10.10.99.11 – .17`) ve varsayılan ağ geçidi (`10.10.99.1`) tanımlandı.
+* **Erişim Portu Optimizasyonu:** Tüm istemci, sunucu ve IT yönetici portları statik `Access` moduna sabitlendi ve cihazların gecikme yaşamadan anında IP alabilmesi için `spanning-tree portfast` aktif edildi.
+* **Uçtan Uca Doğrulama:** Tüm omurga bağlantılarında aktif `dot1q` trunk iletişimi (`show interfaces trunk`), 7 departmanın tamamında başarılı DHCP IP alımı, IT yönetim bilgisayarlarından switch'lere erişim ve departmanlardan iç sunuculara ICMP (ping) erişimi test edilip doğrulandı.
+
+---
+
+## Donanım Mimarisi
+
+| Katman | Cihaz Adı | Model | Adet | Görev |
 | :--- | :--- | :--- | :---: | :--- |
-| **Gateway** | `Temsili-FortiGate` | Cisco 2911 Router | 1 | Inter-VLAN Routing & Centralized DHCP Server |
-| **Core** | `SW-Core` | Cisco Catalyst 3560-24PS | 1 | Backbone aggregation, Server & IT Admin access |
-| **Access** | `SW-Kat1-A` – `SW-Kat4-A` | Cisco Catalyst 2960-24TT | 7 | Floor switches (Floors 1–3: 2 each, Floor 4: 1) |
-| **Servers** | `Sunucu-AD-DNS`, `Sunucu-Dosya` | Server-PT | 2 | Internal AD/DNS and File Server |
-| **Management** | `IT-Admin-1` – `IT-Admin-3` | PC-PT | 3 | IT administration workstations |
+| **Ağ Geçidi (Gateway)** | `Temsili-FortiGate` | Cisco 2911 Router | 1 | Inter-VLAN Routing ve Merkezi DHCP Sunucusu |
+| **Omurga (Core)** | `SW-Core` | Cisco Catalyst 3560-24PS | 1 | Merkez omurga dağıtımı, Sunucu ve IT Admin bağlantıları |
+| **Erişim (Access)** | `SW-Kat1-A` – `SW-Kat4-A` | Cisco Catalyst 2960-24TT | 7 | Kat switch'leri (1–3. katlarda ikişer, 4. katta 1 adet) |
+| **Sunucu Odası** | `Sunucu-AD-DNS`, `Sunucu-Dosya` | Server-PT | 2 | Kurum içi AD/DNS ve Dosya Sunucusu |
+| **IT Yönetimi** | `IT-Admin-1` – `IT-Admin-3` | PC-PT | 3 | Ağ yönetimi iş istasyonları |
 
 ---
 
-## VLAN & IP Addressing Plan
+## VLAN ve IP Adresleme Planı
 
-| VLAN ID | Name | Department / Function | Switch / Location | Subnet | Gateway | Addressing |
+| VLAN ID | VLAN Adı | Departman / Görev | Switch / Konum | Alt Ağ (Subnet) | Ağ Geçidi (Gateway) | IP Dağıtım Yöntemi |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **10** | `PAZARLAMA` | Marketing | `SW-Kat1-A` (Floor 1) | `10.10.10.0/24` | `10.10.10.1` | DHCP (`.21 – .254`) |
-| **20** | `DESTEK` | Support | `SW-Kat1-B` (Floor 1) | `10.10.20.0/24` | `10.10.20.1` | DHCP (`.21 – .254`) |
-| **30** | `AR_GE` | R&D | `SW-Kat2-A` (Floor 2) | `10.10.30.0/24` | `10.10.30.1` | DHCP (`.21 – .254`) |
-| **40** | `INSAN_KAYNAKLARI` | Human Resources | `SW-Kat2-B` (Floor 2) | `10.10.40.0/24` | `10.10.40.1` | DHCP (`.21 – .254`) |
-| **50** | `FINANS` | Finance | `SW-Kat3-A` (Floor 3) | `10.10.50.0/24` | `10.10.50.1` | DHCP (`.21 – .254`) |
-| **60** | `UST_YONETIM` | Executive Management | `SW-Kat3-B` (Floor 3) | `10.10.60.0/24` | `10.10.60.1` | DHCP (`.21 – .254`) |
-| **70** | `HUKUK` | Legal | `SW-Kat4-A` (Floor 4) | `10.10.70.0/24` | `10.10.70.1` | DHCP (`.21 – .254`) |
-| **99** | `IT_MGMT` | IT Management | All Switches + 3 Admin PCs | `10.10.99.0/24` | `10.10.99.1` | Static (`.2`, `.11–.17`, `.10/.20/.30`) |
-| **100** | `SERVERS` | Server Room | `SW-Core` | `10.10.100.0/24` | `10.10.100.1` | Static (AD/DNS `.10`, File `.11`) |
+| **10** | `PAZARLAMA` | Pazarlama | `SW-Kat1-A` (1. Kat Sol) | `10.10.10.0/24` | `10.10.10.1` | DHCP (`.21 – .254`) |
+| **20** | `DESTEK` | Müşteri Destek | `SW-Kat1-B` (1. Kat Sağ) | `10.10.20.0/24` | `10.10.20.1` | DHCP (`.21 – .254`) |
+| **30** | `AR_GE` | Ar-Ge | `SW-Kat2-A` (2. Kat Sol) | `10.10.30.0/24` | `10.10.30.1` | DHCP (`.21 – .254`) |
+| **40** | `INSAN_KAYNAKLARI` | İnsan Kaynakları | `SW-Kat2-B` (2. Kat Sağ) | `10.10.40.0/24` | `10.10.40.1` | DHCP (`.21 – .254`) |
+| **50** | `FINANS` | Finans | `SW-Kat3-A` (3. Kat Sol) | `10.10.50.0/24` | `10.10.50.1` | DHCP (`.21 – .254`) |
+| **60** | `UST_YONETIM` | Üst Yönetim | `SW-Kat3-B` (3. Kat Sağ) | `10.10.60.0/24` | `10.10.60.1` | DHCP (`.21 – .254`) |
+| **70** | `HUKUK` | Hukuk | `SW-Kat4-A` (4. Kat) | `10.10.70.0/24` | `10.10.70.1` | DHCP (`.21 – .254`) |
+| **99** | `IT_MGMT` | IT Yönetimi | Tüm Switch'ler + 3 Admin PC | `10.10.99.0/24` | `10.10.99.1` | Sabit (`.2`, `.11–.17`, `.10/.20/.30`) |
+| **100** | `SERVERS` | Sunucu Odası | `SW-Core` | `10.10.100.0/24` | `10.10.100.1` | Sabit (AD/DNS `.10`, Dosya `.11`) |
 
 ---
 
-## Port Mapping Summary
+## Fiziksel Port Haritalaması
 
-**Core Switch (`SW-Core`)**
-* `Fa0/1 – Fa0/2` — Servers (`Access VLAN 100`, `PortFast`)
-* `Fa0/11 – Fa0/13` — IT Admin PCs (`Access VLAN 99`, `PortFast`)
-* `Fa0/17` — Uplink to `SW-Kat4-A` (`802.1Q Trunk`, Allowed: `70,99`)
-* `Fa0/18 – Fa0/23` — Uplinks to `SW-Kat1-A` through `SW-Kat3-B` (`802.1Q Trunk`, pruned per switch)
-* `Fa0/24` — Uplink to `Temsili-FortiGate` `Gi0/0` (`802.1Q Trunk`, Allowed: `10,20,30,40,50,60,70,99,100`)
+**Omurga Switch (`SW-Core`)**
+* `Fa0/1 – Fa0/2` — Sunucular (`Access VLAN 100`, `PortFast`)
+* `Fa0/11 – Fa0/13` — IT Admin Bilgisayarları (`Access VLAN 99`, `PortFast`)
+* `Fa0/17` — `SW-Kat4-A` Uplink bağlantısı (`802.1Q Trunk`, İzinli VLAN'lar: `70,99`)
+* `Fa0/18 – Fa0/23` — `SW-Kat1-A` – `SW-Kat3-B` Uplink bağlantıları (`802.1Q Trunk`, kat bazlı filtreli)
+* `Fa0/24` — `Temsili-FortiGate` `Gi0/0` bağlantısı (`802.1Q Trunk`, İzinli VLAN'lar: `10,20,30,40,50,60,70,99,100`)
 
-**Access Switches (`SW-Kat1-A` – `SW-Kat4-A`)**
-* `Gi0/1` — Uplink to `SW-Core` (`802.1Q Trunk`, Allowed: respective Department VLAN + `99`)
-* `Fa0/1 – Fa0/24` — End-user ports (`Access` mode in department VLAN, `PortFast`)
+**Kat Switch'leri (`SW-Kat1-A` – `SW-Kat4-A`)**
+* `Gi0/1` — `SW-Core` omurga bağlantısı (`802.1Q Trunk`, İzinli VLAN'lar: İlgili Departman VLAN'ı + `99`)
+* `Fa0/1 – Fa0/24` — İstemci bilgisayar portları (İlgili departman VLAN'ında `Access` modu ve `PortFast`)
