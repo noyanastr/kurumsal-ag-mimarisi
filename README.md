@@ -13,8 +13,8 @@ Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş
 ## v1.0 Kapsamında Yapılanlar
 
 * **Hiyerarşik Anahtarlama Altyapısı:** 4 kattaki 7 adet Layer 2 erişim switch'i tek bir Layer 3 omurga switch (`SW-Core`) altında toplandı; sunucu odası ve IT yönetim trafiği son kullanıcı departmanlarından fiziksel ve mantıksal olarak ayrıldı.
-* **VLAN Segmentasyonu ve Trunk Budama (Pruning):** `10.10.0.0/16` adresi 9 ayrı `/24` alt ağına bölündü. `SW-Core` ile kat switch'leri arasındaki 802.1Q Trunk hatlarında yalnızca ilgili departman VLAN'ı ve yönetim ağı (`VLAN 99`) geçecek şekilde filtreleme yapılarak gereksiz broadcast trafiği engellendi.
-* **Katmanlar Arası Yönlendirme (Router-on-a-Stick):** Ağ geçidi router'ı (`Temsili-FortiGate`) üzerinde 9 adet 802.1Q alt arayüzü (`Gi0/0.10` – `Gi0/0.100`) yapılandırılarak tüm departman, sunucu ve yönetim ağları arasında yönlendirme sağlandı.
+* **VLAN Segmentasyonu ve Pruning:** `10.10.0.0/16` adresi 9 ayrı `/24` alt ağına bölündü. `SW-Core` ile kat switch'leri arasındaki 802.1Q Trunk hatlarında yalnızca ilgili departman VLAN'ı ve yönetim ağı (`VLAN 99`) geçecek şekilde filtreleme yapılarak gereksiz broadcast trafiği engellendi.
+* **Katmanlar Arası Yönlendirme:** Temsili-FortiGate üzerinde 9 adet 802.1Q alt arayüzü (`Gi0/0.10` – `Gi0/0.100`) yapılandırılarak tüm departman, sunucu ve yönetim ağları arasında yönlendirme sağlandı.
 * **Merkezi DHCP Dağıtımı:** 7 departman için router üzerinde ayrı DHCP havuzları oluşturuldu. Her alt ağın ilk 20 IP adresi (`10.10.X.1 – .20`) ağ geçidi ve sabit cihaz rezervasyonları için hariç tutuldu; tüm istemcilere otomatik olarak iç DNS sunucusu (`10.10.100.10`) atandı.
 * **İzole Yönetim Ağı (`VLAN 99`):** Merkezi yönetim için tüm 8 switch üzerinde sabit yönetim arayüzleri (SVI: `10.10.99.2` ve `10.10.99.11 – .17`) ve varsayılan ağ geçidi (`10.10.99.1`) tanımlandı.
 * **Erişim Portu Optimizasyonu:** Tüm istemci, sunucu ve IT yönetici portları statik `Access` moduna sabitlendi ve cihazların gecikme yaşamadan anında IP alabilmesi için `spanning-tree portfast` aktif edildi.
@@ -47,18 +47,3 @@ Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş
 | **70** | `HUKUK` | Hukuk | `SW-Kat4-A` (4. Kat) | `10.10.70.0/24` | `10.10.70.1` | DHCP (`.21 – .254`) |
 | **99** | `IT_MGMT` | IT Yönetimi | Tüm Switch'ler + 3 Admin PC | `10.10.99.0/24` | `10.10.99.1` | Sabit (`.2`, `.11–.17`, `.10/.20/.30`) |
 | **100** | `SERVERS` | Sunucu Odası | `SW-Core` | `10.10.100.0/24` | `10.10.100.1` | Sabit (AD/DNS `.10`, Dosya `.11`) |
-
----
-
-## Fiziksel Port Haritalaması
-
-**Omurga Switch (`SW-Core`)**
-* `Fa0/1 – Fa0/2` — Sunucular (`Access VLAN 100`, `PortFast`)
-* `Fa0/11 – Fa0/13` — IT Admin Bilgisayarları (`Access VLAN 99`, `PortFast`)
-* `Fa0/17` — `SW-Kat4-A` Uplink bağlantısı (`802.1Q Trunk`, İzinli VLAN'lar: `70,99`)
-* `Fa0/18 – Fa0/23` — `SW-Kat1-A` – `SW-Kat3-B` Uplink bağlantıları (`802.1Q Trunk`, kat bazlı filtreli)
-* `Fa0/24` — `Temsili-FortiGate` `Gi0/0` bağlantısı (`802.1Q Trunk`, İzinli VLAN'lar: `10,20,30,40,50,60,70,99,100`)
-
-**Kat Switch'leri (`SW-Kat1-A` – `SW-Kat4-A`)**
-* `Gi0/1` — `SW-Core` omurga bağlantısı (`802.1Q Trunk`, İzinli VLAN'lar: İlgili Departman VLAN'ı + `99`)
-* `Fa0/1 – Fa0/24` — İstemci bilgisayar portları (İlgili departman VLAN'ında `Access` modu ve `PortFast`)
