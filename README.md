@@ -6,7 +6,7 @@
 
 This project is a multi-floor enterprise LAN built around a **Hierarchical Star Topology**. Version `1.0` establishes the complete core infrastructure: physical switching layers, 802.1Q VLAN segmentation, Router-on-a-Stick Inter-VLAN routing, centralized DHCP distribution, and a dedicated management plane.
 
-![Enterprise Network Topology v1.0](main/topology-3d-v1.png)
+![Enterprise Network Topology v1.0](topology-3d-v1.png)
 
 ---
 
