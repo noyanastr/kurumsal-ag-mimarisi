@@ -12,7 +12,7 @@ Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş
 
 ## V1.0 Kapsamında Yapılanlar 
 
-* **Gerçek İstemci Sayısı:** 4 Katın ilk 3 katında kat başına 30 cihaz, 4. katında ise 3 cihaz kullanıldı. İzole ortamlarda ise toplam 5 cihaz kullanıldı. Departman ve katlarda bulunan cihazlara 'sirket-agi-v1.pkt' adlı dosya üzerinden detaylıca ulaşabilirsiniz.
+* **Gerçek İstemci Sayısı:** 4 Katın ilk 3 katında kat başına 30 cihaz, 4. katında ise 3 cihaz kullanıldı. İzole ortamlarda ise toplam 5 cihaz kullanıldı. Departman ve katlarda bulunan cihazlara `sirket-agi-v1.pkt` adlı dosya üzerinden detaylıca ulaşabilirsiniz.
 * **Hiyerarşik Anahtarlama Altyapısı:** 4 kattaki 7 adet Layer 2 erişim switch'i tek bir Layer 3 omurga switch (`SW-Core`) altında toplandı; sunucu odası ve IT yönetim trafiği son kullanıcı departmanlarından fiziksel ve mantıksal olarak ayrıldı.
 * **VLAN Segmentasyonu ve Pruning:** `10.10.0.0/16` adresi 9 ayrı `/24` alt ağına bölündü. `SW-Core` ile kat switch'leri arasındaki 802.1Q Trunk hatlarında yalnızca ilgili departman VLAN'ı ve yönetim ağı (`VLAN 99`) geçecek şekilde filtreleme yapılarak gereksiz broadcast trafiği engellendi.
 * **Katmanlar Arası Yönlendirme:** Temsili-FortiGate üzerinde 9 adet 802.1Q alt arayüzü (`Gi0/0.10` – `Gi0/0.100`) yapılandırılarak tüm departman, sunucu ve yönetim ağları arasında yönlendirme sağlandı.
