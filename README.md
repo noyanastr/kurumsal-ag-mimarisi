@@ -19,7 +19,7 @@ Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş
 * **İzole Yönetim Ağı (`VLAN 99`):** Merkezi yönetim için tüm 8 switch üzerinde sabit yönetim arayüzleri (SVI: `10.10.99.2` ve `10.10.99.11 – .17`) ve varsayılan ağ geçidi (`10.10.99.1`) tanımlandı.
 * **Erişim Portu Optimizasyonu:** Tüm istemci, sunucu ve IT yönetici portları statik `Access` moduna sabitlendi ve cihazların gecikme yaşamadan anında IP alabilmesi için `spanning-tree portfast` aktif edildi.
 * **Uçtan Uca Doğrulama:** Tüm omurga bağlantılarında aktif `dot1q` trunk iletişimi (`show interfaces trunk`), 7 departmanın tamamında başarılı DHCP IP alımı, IT yönetim bilgisayarlarından switch'lere erişim ve departmanlardan iç sunuculara ICMP (ping) erişimi test edilip doğrulandı.
-* 
+  
 ## V2.0 Hedefi
 
 * **Güvenlik Duvarı ve Departman İzolasyonu:** Hedef ağ içinde başına buyruk olabilecek hareketleri kesmek ve her birimin yalnızca kendi yetkili olduğu alanlara ulaşmasını sağlamak. Bu sürümde temel hedef Temsili olan Fortigate aracını yapılandırmak.
