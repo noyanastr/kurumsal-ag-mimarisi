@@ -23,7 +23,7 @@ Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş
 ## V2.0 Hedefi
 
 * **Güvenlik Duvarı ve Departman İzolasyonu:** Hedef ağ içinde başına buyruk olabilecek hareketleri kesmek ve her birimin yalnızca kendi yetkili olduğu alanlara ulaşmasını sağlamak. Bu sürümde temel hedef Temsili olan Fortigate aracını yapılandırmak.
-* 
+  
 ---
 
 
