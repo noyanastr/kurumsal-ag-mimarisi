@@ -4,13 +4,13 @@
 **Ortam:** Cisco Packet Tracer  
 **Kapsam:** 4 Kat | 7 Departman | 9 VLAN
 
-Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş 4 katlı bir kurumsal yerel alan ağı (LAN) tasarımıdır. `v1.0` sürümü, ağın çekirdek altyapısını eksiksiz olarak ayağa kaldırır: fiziksel anahtarlama katmanları, 802.1Q VLAN segmentasyonu, Router-on-a-Stick yöntemiyle katmanlar arası yönlendirme (Inter-VLAN Routing), merkezi DHCP dağıtımı ve izole yönetim ağı.
+Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş 4 katlı bir kurumsal yerel alan ağı (LAN) tasarımıdır. `v1.0` sürümü, ağın çekirdek altyapısını eksiksiz olarak ayağa kaldırır Bu proje fiziksel anahtarlama katmanları, 802.1Q VLAN segmentasyonu, katmanlar arası yönlendirme, merkezi DHCP dağıtımı ve izole yönetim ağı içerir.
 
 ![Kurumsal Ağ Topolojisi v1.0](topology-3d-v1.png)
 
 ---
 
-## v1.0 Kapsamında Yapılanlar
+## v1.0 Kapsamında Yapılanlar 
 
 * **Hiyerarşik Anahtarlama Altyapısı:** 4 kattaki 7 adet Layer 2 erişim switch'i tek bir Layer 3 omurga switch (`SW-Core`) altında toplandı; sunucu odası ve IT yönetim trafiği son kullanıcı departmanlarından fiziksel ve mantıksal olarak ayrıldı.
 * **VLAN Segmentasyonu ve Pruning:** `10.10.0.0/16` adresi 9 ayrı `/24` alt ağına bölündü. `SW-Core` ile kat switch'leri arasındaki 802.1Q Trunk hatlarında yalnızca ilgili departman VLAN'ı ve yönetim ağı (`VLAN 99`) geçecek şekilde filtreleme yapılarak gereksiz broadcast trafiği engellendi.
@@ -19,8 +19,13 @@ Bu proje, **Hiyerarşik Yıldız Topolojisi (Star Topology)** üzerine kurulmuş
 * **İzole Yönetim Ağı (`VLAN 99`):** Merkezi yönetim için tüm 8 switch üzerinde sabit yönetim arayüzleri (SVI: `10.10.99.2` ve `10.10.99.11 – .17`) ve varsayılan ağ geçidi (`10.10.99.1`) tanımlandı.
 * **Erişim Portu Optimizasyonu:** Tüm istemci, sunucu ve IT yönetici portları statik `Access` moduna sabitlendi ve cihazların gecikme yaşamadan anında IP alabilmesi için `spanning-tree portfast` aktif edildi.
 * **Uçtan Uca Doğrulama:** Tüm omurga bağlantılarında aktif `dot1q` trunk iletişimi (`show interfaces trunk`), 7 departmanın tamamında başarılı DHCP IP alımı, IT yönetim bilgisayarlarından switch'lere erişim ve departmanlardan iç sunuculara ICMP (ping) erişimi test edilip doğrulandı.
+* 
+## v2.0 Hedefi
 
+* **Güvenlik Duvarı ve Departman İzolasyonu:** Hedef ağ içinde başına buyruk olabilecek hareketleri kesmek ve her birimin yalnızca kendi yetkili olduğu alanlara ulaşmasını sağlamak. Bu sürümde temel hedef Temsili olan Fortigate aracını yapılandırmak.
+* 
 ---
+
 
 ## Donanım Mimarisi
 
